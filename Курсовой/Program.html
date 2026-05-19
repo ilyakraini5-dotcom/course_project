@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="program.css">
+    <title>Театр Искусств - Репертуар и бронирование</title>
+    
+</head>
+
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <h1>Театр Искусств</h1>
+                <span>с 1896 года</span>
+            </div>
+            <div class="header-right">
+                <nav>
+                    <ul>
+                        <li><a href="Main.html">Главная</a></li>
+                        <li><a href="Program.html">Репертуар</a></li>
+                        <li><a href="Inf.html">О театре</a></li>
+                        <li><a href="Contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+                <a href="#" class="btn-header" onclick="showRepertoire(); return false;">Купить билеты</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- РЕПЕРТУАР -->
+        <div id="repertoire-view" class="view active">
+            <section class="hero">
+                <div class="container">
+                    <h2>Репертуар</h2>
+                    <p>Ознакомьтесь с афишей наших спектаклей</p>
+                </div>
+            </section>
+            <section class="container">
+                <div class="repertoire-grid" id="repertoire-grid">
+                    <!-- Карточки будут добавлены через JS, но можно и статически -->
+                </div>
+            </section>
+        </div>
+
+        <!-- БРОНИРОВАНИЕ -->
+        <div id="booking-view" class="view">
+            <div class="container">
+                <div class="back-link" onclick="showRepertoire()">← Назад к репертуару</div>
+                <h2 id="booking-title">Выберите спектакль</h2>
+                <p id="booking-date" style="color:#aaa; margin-bottom:20px;"></p>
+                <div class="booking-layout">
+                    <div class="seating-chart">
+                        <div class="stage">СЦЕНА</div>
+                        <div id="seatingArea"></div>
+                    </div>
+                    <div class="cart">
+                        <h3>Ваши билеты (<span id="cartCount">0</span>)</h3>
+                        <div id="cartItems" class="cart-items">
+                            <div class="empty-cart-msg">Вы не выбрали ни одного места</div>
+                        </div>
+                        <div id="totalPrice" class="total-price"></div>
+                        <button class="btn-primary" id="bookBtn"><a href="ChoisePay.html">Забронировать</a></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Театр Искусств</h3>
+                    <p>Мы создаём незабываемые спектакли с 1896 года.<br>Наша миссия — вдохновлять и объединять людей
+                        через искусство.</p>
+                </div>
+                <div class="footer-col footer-nav">
+                    <h3>Навигация</h3>
+                    <ul>
+                        <li><a href="#" onclick="showRepertoire(); return false;">Главная</a></li>
+                        <li><a href="#" onclick="showRepertoire(); return false;">Репертуар</a></li>
+                        <li><a href="#">О театре</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Контакты</h3>
+                    <ul class="contact-list">
+                        <li><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+                            </svg>+375 (25) 915-25-87</li>
+                        <li><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                            </svg>info@theater.com</li>
+                        <li><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                            </svg>Минск, ул. Театральная, д. 1</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">© 2026 Театр Искусств. Все права защищены.</div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Данные спектаклей ---
+        const repertoireData = [
+            { title: "Красота", date: "24 мая 2026", price: 30, age: "16+", img: "https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/1c2bJdLtH.png" },
+            { title: "Дядя Ваня", date: "25 мая 2026", price: 25, age: "16+", img: "https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/9Dc8TbZ61.jpg" },
+            { title: "Премьера", date: "27 мая 2026", price: 35, age: "16+", img: "https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/4TjrbJyrK.jpg" },
+            { title: "Царевна-Лягушка", date: "28 мая 2026", price: 20, age: "3+", img: "https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/8LKJD8x6j.png" },
+            { title: "Фальшивая Нота", date: "29 мая 2026", price: 30, age: "16+", img: "https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/8eweMx5N5.jpg" },
+            { title: "Не покидай меня", date: "30 мая 2026", price: 30, age: "16+", img: "https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/8xTaShknH.jpg" },
+            { title: "Цветы для Элджернона", date: "1 июня 2026", price: 35, age: "16+", img: "https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/3NbNH2P4D.png" },
+            { title: "Эдип", date: "2 июня 2026", price: 35, age: "16+", img: "https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/175715573433.jpg" },
+            { title: "Альпийская Баллада", date: "3 июня 2026", price: 40, age: "16+", img: "https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/2aTtVpxb0.jpg" },
+            { title: "Сыграем в дружную семью", date: "4 июня 2026", price: 35, age: "16+", img: "https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/5NMdbP30l.png" }
+        ];
+
+        let currentPrice = 0;
+        let selectedSeats = [];
+        let currentShowTitle = "";
+        let currentShowDate = "";
+
+        const repertoireGrid = document.getElementById('repertoire-grid');
+        const seatingArea = document.getElementById('seatingArea');
+        const cartItemsContainer = document.getElementById('cartItems');
+        const cartCountSpan = document.getElementById('cartCount');
+        const totalPriceDiv = document.getElementById('totalPrice');
+        const emptyCartMsg = document.querySelector('.empty-cart-msg');
+        const bookBtn = document.getElementById('bookBtn');
+
+        const rowsConfig = [
+            { row: 1, seats: 18, side: true },
+            { row: 2, seats: 19, side: true },
+            { row: 3, seats: 20, side: true },
+            { row: 4, seats: 21, side: true },
+            { row: 5, seats: 22, side: true }
+        ];
+
+        function buildRepertoire() {
+            repertoireGrid.innerHTML = '';
+            repertoireData.forEach(spectacle => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.setAttribute('data-title', spectacle.title);
+                card.setAttribute('data-date', spectacle.date);
+                card.setAttribute('data-price', spectacle.price);
+                card.innerHTML = `
+                <span class="badge-age">${spectacle.age}</span>
+                <img src="${spectacle.img}" alt="${spectacle.title}">
+                <span class="badge-price">от ${spectacle.price} руб.</span>
+                <span class="badge-date">${spectacle.date.slice(0, 2)}</span>
+            `;
+                card.addEventListener('click', () => selectShow(spectacle.title, spectacle.date, spectacle.price));
+                repertoireGrid.appendChild(card);
+            });
+        }
+
+        function showRepertoire() {
+            document.getElementById('repertoire-view').classList.add('active');
+            document.getElementById('booking-view').classList.remove('active');
+            window.scrollTo(0, 0);
+        }
+
+        function showBooking() {
+            document.getElementById('repertoire-view').classList.remove('active');
+            document.getElementById('booking-view').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function selectShow(title, date, price) {
+            currentShowTitle = title;
+            currentShowDate = date;
+            currentPrice = price;
+            document.getElementById('booking-title').textContent = title;
+            document.getElementById('booking-date').textContent = date;
+            selectedSeats = [];
+            updateCartUI();
+            initSeatingChart();
+            showBooking();
+        }
+
+        function initSeatingChart() {
+            seatingArea.innerHTML = '<div class="stage">СЦЕНА</div>';
+            rowsConfig.forEach(config => {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'row-container';
+                if (config.side) {
+                    const leftSide = createSeatElement(config.row, 'L', 'side');
+                    rowDiv.appendChild(leftSide);
+                }
+                const seatsGrid = document.createElement('div');
+                seatsGrid.className = 'seats-grid';
+                for (let i = 1; i <= config.seats; i++) {
+                    seatsGrid.appendChild(createSeatElement(config.row, i, 'main'));
+                }
+                rowDiv.appendChild(seatsGrid);
+                if (config.side) {
+                    const rightSide = createSeatElement(config.row, 'R', 'side');
+                    rowDiv.appendChild(rightSide);
+                }
+                seatingArea.appendChild(rowDiv);
+            });
+        }
+
+        function createSeatElement(row, seatNum, type) {
+            const seat = document.createElement('div');
+            seat.className = type === 'side' ? 'side-seat' : 'seat';
+            seat.textContent = seatNum;
+            seat.dataset.row = row;
+            seat.dataset.seat = seatNum;
+            seat.dataset.type = type;
+            seat.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleSeat(seat);
+            });
+            return seat;
+        }
+
+        function toggleSeat(seatElement) {
+            if (seatElement.classList.contains('occupied')) return;
+            const row = seatElement.dataset.row;
+            const seatNum = seatElement.dataset.seat;
+            const id = `${row}-${seatNum}`;
+            if (seatElement.classList.contains('selected')) {
+                seatElement.classList.remove('selected');
+                selectedSeats = selectedSeats.filter(s => s.id !== id);
+            } else {
+                seatElement.classList.add('selected');
+                selectedSeats.push({
+                    id: id,
+                    row: row,
+                    seat: seatNum,
+                    price: currentPrice
+                });
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            cartCountSpan.textContent = selectedSeats.length;
+            cartItemsContainer.innerHTML = '';
+            if (selectedSeats.length === 0) {
+                cartItemsContainer.appendChild(emptyCartMsg);
+                totalPriceDiv.style.display = 'none';
+            } else {
+                emptyCartMsg.style.display = 'none';
+                totalPriceDiv.style.display = 'block';
+                let total = 0;
+                selectedSeats.forEach(item => {
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'cart-item';
+                    const label = (item.seat === 'L' || item.seat === 'R')
+                        ? `Ряд ${item.row}, Место (боковое)`
+                        : `Ряд ${item.row}, Место ${item.seat}`;
+                    itemDiv.innerHTML = `<span>${label}</span><span>${item.price} BYN</span>`;
+                    cartItemsContainer.appendChild(itemDiv);
+                    total += item.price;
+                });
+                totalPriceDiv.textContent = `Итого: ${total} BYN`;
+            }
+        }
+
+        // --- ОБНОВЛЕННАЯ ФУНКЦИЯ БРОНИРОВАНИЯ ---
+        function bookTickets() {
+            if (selectedSeats.length === 0) {
+                alert("Вы не выбрали ни одного места.");
+                return;
+            }
+
+            // 1. Формируем объект с данными
+            const bookingData = {
+                showTitle: currentShowTitle,
+                showDate: currentShowDate,
+                seats: selectedSeats,
+                total: selectedSeats.reduce((sum, item) => sum + item.price, 0)
+            };
+
+            // 2. Сохраняем в localStorage
+            localStorage.setItem('theaterBooking', JSON.stringify(bookingData));
+
+            // 3. Переходим на страницу оплаты
+            window.location.href = 'ChoisePay.html';
+        }
+
+        buildRepertoire();
+        bookBtn.addEventListener('click', bookTickets);
+        window.showRepertoire = showRepertoire;
+        window.showBooking = showBooking;
+        window.selectShow = selectShow;
+    </script>
+</body>
+
+</html>

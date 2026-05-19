@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оплата - Театр Искусств</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 400;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .bag-icon {
+            width: 28px;
+            height: 28px;
+            fill: none;
+            stroke: #ffffff;
+            stroke-width: 1.5;
+            cursor: pointer;
+        }
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #444;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #ccc;
+        }
+        .lang-switch svg {
+            width: 20px;
+            height: 14px;
+        }
+        /* Breadcrumbs */
+        .breadcrumbs {
+            padding: 20px 24px;
+            border-bottom: 1px solid #2a2a2a;
+            font-size: 1.5rem;
+            color: #888;
+        }
+        .breadcrumbs span.active {
+            color: #ffffff;
+        }
+        .breadcrumbs .circle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1px solid #888;
+            font-size: 0.75rem;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+        .breadcrumbs span.active .circle {
+            border-color: #ffffff;
+            background-color: #ffffff;
+            color: #000;
+        }
+        /* Main Layout */
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 160px);
+        }
+        .content-area {
+            flex: 1;
+            padding: 30px 24px;
+            border-right: 1px solid #2a2a2a;
+        }
+        .sidebar {
+            width: 380px;
+            padding: 30px 24px;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Payment Section */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        .payment-methods {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .payment-method {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            min-width: 100px;
+        }
+        .payment-logo {
+            width: 120px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #fff;
+            border-radius: 6px;
+            padding: 8px 12px;
+        }
+        .payment-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .radio-custom {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid #aaa;
+            position: relative;
+            transition: all 0.2s;
+        }
+        .payment-method input[type="radio"] {
+            display: none;
+        }
+        .payment-method input[type="radio"]:checked + .radio-custom {
+            border-color: #ffffff;
+        }
+        .payment-method input[type="radio"]:checked + .radio-custom::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: #ffffff;
+        }
+        /* Event Info */
+        .event-info {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 20px 0 30px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        /* Seats List */
+        .seats-list {
+            margin: 20px 0;
+        }
+        .seat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #2a2a2a;
+            font-size: 0.95rem;
+        }
+        .total-container {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #ffa000;
+            text-align: right;
+            margin: 20px 0 30px;
+            display: none;
+        }
+        /* Agreements */
+        .agreements {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #2a2a2a;
+        }
+        .agreement-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+        .checkbox-custom {
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            border: 1px solid #aaa;
+            border-radius: 2px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .agreement-item input[type="checkbox"] {
+            display: none;
+        }
+        .agreement-item input[type="checkbox"]:checked + .checkbox-custom {
+            background-color: #ffffff;
+            border-color: #ffffff;
+        }
+        .agreement-item input[type="checkbox"]:checked + .checkbox-custom::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #000;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .agreement-text {
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+        .agreement-text a {
+            color: #4a7dff;
+            text-decoration: none;
+        }
+        .agreement-text a:hover {
+            text-decoration: underline;
+        }
+        /* Sidebar Cart */
+        .cart-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .cart-title span {
+            font-size: 0.85rem;
+            color: #aaa;
+            font-weight: normal;
+        }
+        .cart-empty {
+            color: #aaa;
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #2a2a2a;
+            font-size: 0.95rem;
+        }
+        .total-block {
+            margin-top: auto;
+        }
+        .total-price {
+            font-size: 1.2rem;
+            text-align: right;
+            margin-bottom: 20px;
+            color: #ffa000;
+            display: none;
+        }
+        .checkout-btn {
+            background-color: #b30000;
+            color: white;
+            border: none;
+            padding: 18px 32px;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .checkout-btn:hover {
+            background-color: #8a0000;
+        }
+        /* SVG Logos */
+        .visa-logo {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .visa-text {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #1a1f71;
+            font-style: italic;
+        }
+        .mastercard-logo {
+            position: relative;
+            width: 36px;
+            height: 24px;
+        }
+        .mastercard-logo .circle-red {
+            width: 20px;
+            height: 20px;
+            background-color: #eb001b;
+            border-radius: 50%;
+            position: absolute;
+            left: 0;
+        }
+        .mastercard-logo .circle-yellow {
+            width: 20px;
+            height: 20px;
+            background-color: #f79e1b;
+            border-radius: 50%;
+            position: absolute;
+            right: 0;
+        }
+        .mastercard-logo .overlap {
+            position: absolute;
+            width: 8px;
+            height: 20px;
+            background-color: #ff5f00;
+            left: 50%;
+            transform: translateX(-50%);
+            overflow: hidden;
+        }
+        .apple-pay-text {
+            font-size: 1rem;
+            color: #000;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .apple-icon {
+            width: 16px;
+            height: 18px;
+        }
+        .alpha-logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .alpha-a {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #ef3124;
+        }
+        .alpha-text {
+            font-size: 0.9rem;
+            color: #ef3124;
+            font-weight: 600;
+        }
+        .erip-logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .erip-arrows {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .erip-arrows .arrow {
+            width: 12px;
+            height: 3px;
+            background-color: #f7941d;
+            border-radius: 2px;
+        }
+        .erip-arrows .arrow:nth-child(2) {
+            margin-left: 4px;
+        }
+        .erip-text {
+            font-size: 0.95rem;
+            color: #333;
+            font-weight: 600;
+        }
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid #2a2a2a;
+            }
+            .payment-methods {
+                gap: 12px;
+            }
+            .payment-logo {
+                width: 90px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Театр Искусств</div>
+        <div class="header-right">
+            <svg class="bag-icon" viewBox="0 0 24 24" onclick="history.back()">
+                <path d="M6 2C4.9 2 4 2.9 4 4v2h16V4c0-1.1-.9-2-2-2H6zM4 8v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8H4z"/>
+                <path d="M9 12c0 1.66 1.34 3 3 3s3-1.34 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <div class="lang-switch">
+                <svg viewBox="0 0 20 15">
+                    <rect width="20" height="15" rx="2" fill="#0039A6"/>
+                    <rect y="5" width="20" height="5" fill="#D52B1E"/>
+                    <rect y="10" width="20" height="5" fill="#fff"/>
+                </svg>
+                ru
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumbs">
+        <span>① Авторизация &gt; ② Билеты &gt; <span class="active">③ Оплата</span></span>
+    </div>
+
+    <div class="main-container">
+        <div class="content-area">
+            <h2 class="section-title">Способ оплаты</h2>
+
+            <div class="event-info" id="eventInfo">
+                <!-- Данные о спектакле подгрузятся из JS -->
+            </div>
+
+            <div class="seats-list" id="seatsContainer">
+                <!-- Список мест появится здесь -->
+            </div>
+
+            <div id="totalContainer" class="total-container"></div>
+
+            <div class="payment-methods">
+                <!-- Visa/Mastercard -->
+                <label class="payment-method">
+                    <input type="radio" name="payment" value="Банковской картой" checked>
+                    <div class="payment-logo">
+                        <div class="visa-logo">
+                            <span class="visa-text">VISA</span>
+                            <div class="mastercard-logo">
+                                <div class="circle-red"></div>
+                                <div class="circle-yellow"></div>
+                                <div class="overlap"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="radio-custom"></div>
+                </label>
+
+                <!-- Apple Pay -->
+                <label class="payment-method">
+                    <input type="radio" name="payment" value="Apple Pay">
+                    <div class="payment-logo">
+                        <span class="apple-pay-text">
+                            <svg class="apple-icon" viewBox="0 0 16 20" fill="#000">
+                                <path d="M11.5 5.5c-.3-1.4-1.4-2.5-2.8-2.8-.2 1.5.7 3.2 1.9 3.8.8.4 1.6-.3 1.7-1zm-3.5 1c-1.2 0-3 1.3-3.8 2.8-1.4 2.4-.4 5.8 1.8 5.8.7 0 1.3-.3 1.9-.3.7 0 1.2.3 1.9.3 1.7 0 2.9-2.1 3.8-3.8-.6-.3-1.1-1-1.1-1.7 0-1.4 1.2-2 1.3-2.1-.7-1-1.8-1.6-2.9-1.6-.5 0-1 .1-1.3.3-.4.2-.8.3-1.2.3z"/>
+                            </svg>
+                            Pay
+                        </span>
+                    </div>
+                    <div class="radio-custom"></div>
+                </label>
+
+                <!-- Альфа-Банк -->
+                <label class="payment-method">
+                    <input type="radio" name="payment" value="Альфа-Банк">
+                    <div class="payment-logo">
+                        <div class="alpha-logo">
+                            <span class="alpha-a">А</span>
+                            <span class="alpha-text">Альфа·Банк</span>
+                        </div>
+                    </div>
+                    <div class="radio-custom"></div>
+                </label>
+
+                <!-- ЕРИП -->
+                <label class="payment-method">
+                    <input type="radio" name="payment" value="ЕРИП">
+                    <div class="payment-logo">
+                        <div class="erip-logo">
+                            <div class="erip-arrows">
+                                <div class="arrow"></div>
+                                <div class="arrow"></div>
+                            </div>
+                            <span class="erip-text">ерип</span>
+                        </div>
+                    </div>
+                    <div class="radio-custom"></div>
+                </label>
+            </div>
+
+            <div class="agreements">
+                <label class="agreement-item">
+                    <input type="checkbox" id="offerCheck">
+                    <div class="checkbox-custom"></div>
+                    <span class="agreement-text">
+                        Нажимая на "Оформить заказ", вы соглашаетесь с <a href="#">договором-офертой</a>
+                    </span>
+                </label>
+                <label class="agreement-item">
+                    <input type="checkbox" id="privacyCheck">
+                    <div class="checkbox-custom"></div>
+                    <span class="agreement-text">
+                        Нажимая на "Оформить заказ", вы соглашаетесь с <a href="#">политикой конфиденциальности</a>
+                    </span>
+                </label>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="cart-title">Ваша корзина <span>(всего <span id="cartCount">0</span>)</span></div>
+            <p class="cart-empty" id="cartEmpty">Ваша корзина пуста.</p>
+            <div class="cart-items" id="sidebarItems"></div>
+            <div class="total-block">
+                <div class="total-price" id="sidebarTotal">Итого: 0 BYN</div>
+                <button class="checkout-btn" id="confirmBtn">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Читаем данные из localStorage
+        const bookingDataRaw = localStorage.getItem('theaterBooking');
+        if (!bookingDataRaw) {
+            document.querySelector('.content-area').innerHTML = `
+                <div style="text-align:center; padding:50px;">
+                    <h2>Нет данных о бронировании</h2>
+                    <p style="color:#aaa; margin-top:10px;">Пожалуйста, вернитесь к выбору мест.</p>
+                </div>
+            `;
+            document.querySelector('.sidebar').style.display = 'none';
+        } else {
+            const booking = JSON.parse(bookingDataRaw);
+
+            // Отображаем информацию о спектакле
+            const eventInfoDiv = document.getElementById('eventInfo');
+            eventInfoDiv.innerHTML = `
+                <strong>🎭 Спектакль:</strong> ${booking.showTitle}<br>
+                <strong>📅 Дата:</strong> ${booking.showDate}
+            `;
+
+            // Отображаем места в контенте
+            const seatsContainer = document.getElementById('seatsContainer');
+            seatsContainer.innerHTML = '<h3 style="font-size:1rem; margin-bottom:10px; font-weight:400; color:#aaa;">Выбранные места</h3>';
+            booking.seats.forEach(seat => {
+                const seatDiv = document.createElement('div');
+                seatDiv.className = 'seat-item';
+                let seatLabel = (seat.seat === 'L' || seat.seat === 'R')
+                    ? `Ряд ${seat.row}, Место (боковое)`
+                    : `Ряд ${seat.row}, Место ${seat.seat}`;
+                seatDiv.innerHTML = `<span>${seatLabel}</span><span>${seat.price} BYN</span>`;
+                seatsContainer.appendChild(seatDiv);
+            });
+
+            // Итоговая сумма в контенте
+            const totalDiv = document.getElementById('totalContainer');
+            totalDiv.innerHTML = `Итого: ${booking.total} BYN`;
+            totalDiv.style.display = 'block';
+
+            // Обновляем sidebar
+            const sidebarItems = document.getElementById('sidebarItems');
+            const sidebarTotal = document.getElementById('sidebarTotal');
+            const cartCount = document.getElementById('cartCount');
+            const cartEmpty = document.getElementById('cartEmpty');
+
+            cartEmpty.style.display = 'none';
+            cartCount.textContent = booking.seats.length;
+
+            booking.seats.forEach(seat => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                let seatLabel = (seat.seat === 'L' || seat.seat === 'R')
+                    ? `Ряд ${seat.row}, боковое`
+                    : `Ряд ${seat.row}, место ${seat.seat}`;
+                itemDiv.innerHTML = `<span>${seatLabel}</span><span>${seat.price} BYN</span>`;
+                sidebarItems.appendChild(itemDiv);
+            });
+
+            sidebarTotal.textContent = `Итого: ${booking.total} BYN`;
+            sidebarTotal.style.display = 'block';
+
+            // Обработчик подтверждения заказа
+            const confirmBtn = document.getElementById('confirmBtn');
+            confirmBtn.addEventListener('click', () => {
+                const offerChecked = document.getElementById('offerCheck').checked;
+                const privacyChecked = document.getElementById('privacyCheck').checked;
+
+                if (!offerChecked || !privacyChecked) {
+                    alert('Пожалуйста, примите условия договора-оферты и политики конфиденциальности.');
+                    return;
+                }
+
+                const selectedPayment = document.querySelector('input[name="payment"]:checked').value;
+                const message = `Спасибо! Ваше бронирование оформлено.\n\nСпектакль: ${booking.showTitle}\nДата: ${booking.showDate}\nМеста: ${booking.seats.map(s => (s.seat === 'L' || s.seat === 'R') ? `Ряд ${s.row}, боковое` : `Ряд ${s.row}, место ${s.seat}`).join(', ')}\nСумма: ${booking.total} BYN\nСпособ оплаты: ${selectedPayment}`;
+                alert(message);
+
+                // Очищаем localStorage и перенаправляем на главную
+                localStorage.removeItem('theaterBooking');
+                window.location.href = 'Program.html';
+            });
+        }
+    </script>
+</body>
+</html>
+

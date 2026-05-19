@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<repertoire>
+    <performance>
+        <title>Красота</title>
+        <date>24 мая 2026</date>
+        <price>30</price>
+        <age>16+</age>
+        <image>https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/1c2bJdLtH.png</image>
+    </performance>
+    <performance>
+        <title>Дядя Ваня</title>
+        <date>25 мая 2026</date>
+        <price>25</price>
+        <age>16+</age>
+        <image>https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/9Dc8TbZ61.jpg</image>
+    </performance>
+    <performance>
+        <title>Премьера</title>
+        <date>27 мая 2026</date>
+        <price>35</price>
+        <age>16+</age>
+        <image>https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/4TjrbJyrK.jpg</image>
+    </performance>
+    <performance>
+        <title>Царевна-Лягушка</title>
+        <date>28 мая 2026</date>
+        <price>20</price>
+        <age>3+</age>
+        <image>https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/8LKJD8x6j.png</image>
+    </performance>
+    <performance>
+        <title>Фальшивая Нота</title>
+        <date>29 мая 2026</date>
+        <price>30</price>
+        <age>16+</age>
+        <image>https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/8eweMx5N5.jpg</image>
+    </performance>
+    <performance>
+        <title>Не покидай меня</title>
+        <date>30 мая 2026</date>
+        <price>30</price>
+        <age>16+</age>
+        <image>https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/8xTaShknH.jpg</image>
+    </performance>
+    <performance>
+        <title>Цветы для Элджернона</title>
+        <date>1 июня 2026</date>
+        <price>35</price>
+        <age>16+</age>
+        <image>https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/3NbNH2P4D.png</image>
+    </performance>
+    <performance>
+        <title>Эдип</title>
+        <date>2 июня 2026</date>
+        <price>35</price>
+        <age>16+</age>
+        <image>https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/175715573433.jpg</image>
+    </performance>
+    <performance>
+        <title>Альпийская Баллада</title>
+        <date>3 июня 2026</date>
+        <price>40</price>
+        <age>16+</age>
+        <image>https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/2aTtVpxb0.jpg</image>
+    </performance>
+    <performance>
+        <title>Сыграем в дружную семью</title>
+        <date>4 июня 2026</date>
+        <price>35</price>
+        <age>16+</age>
+        <image>https://24afisha.by/i/wm/h/api.24afisha.by/uploads/events/thumbs/300x430/5NMdbP30l.png</image>
+    </performance>
+</repertoire>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация - Театр</title>
+    <link rel="stylesheet" href="billets.css">
+</head>
+<body>
+    <!-- Модальное окно -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Авторизация</h2>
+            
+            <form id="authForm">
+                <div class="form-group">
+                    <label for="name" class="form-label">Имя:</label>
+                    <input type="text" id="name" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="surname" class="form-label">Фамилия:</label>
+                    <input type="text" id="surname" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone" class="form-label">Телефон:</label>
+                    <input type="tel" id="phone" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email" class="form-label">Эл. адрес:</label>
+                    <input type="email" id="email" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-email" class="form-label">Подтвердите<br>эл. адрес:</label>
+                    <input type="email" id="confirm-email" class="form-input" required>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-back" id="closeModalBtn">Назад</button>
+                    <button type="submit" class="btn btn-continue">Продолжить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Получаем элементы
+        const modal = document.getElementById('authModal');
+        const openBtn = document.getElementById('openModalBtn');
+        const closeBtn = document.getElementById('closeModalBtn');
+        const form = document.getElementById('authForm');
+
+        // Открытие модального окна
+        openBtn.addEventListener('click', () => {
+            modal.style.display = 'flex';
+        });
+
+        // Закрытие модального окна (кнопка Назад)
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        // Закрытие при клике вне области контента
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Обработка отправки формы
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Здесь можно добавить логику отправки данных
+            alert('Данные отправлены! Переход к оплате...');
+            modal.style.display = 'none';
+        });
+    </script>
+
+</body>
+</html>
+
